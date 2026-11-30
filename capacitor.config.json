@@ -1,6 +1,6 @@
 {
   "appId": "com.kheirzaman.admin",
-  "appName": "إدارة خير زمان",
+  "appName": "KHZ ADMIN",
   "webDir": "www",
   "android": { "adjustMarginsForEdgeToEdge": "auto" },
   "plugins": {

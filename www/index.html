@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a2431">
+<meta name="theme-color" content="#0a1030">
 <title>إدارة خير زمان</title>
 <style>
   :root {
-    --ink: #eaf3f8; --dim: #9db4c2; --glass: rgba(255,255,255,.07); --glass-2: rgba(255,255,255,.12); --edge: rgba(255,255,255,.16);
-    --field: rgba(5,20,28,.45); --accent: #5cc8e8; --accent-ink: #04202b;
-    --ok: #4ade9a; --bad: #ff7b72; --warn: #f2c35b; --off: #7d909c; --nav-h: 66px;
+    --ink: #e8ecfa; --dim: #9aa5c8; --glass: rgba(255,255,255,.07); --glass-2: rgba(255,255,255,.12); --edge: rgba(255,255,255,.16);
+    --field: rgba(5,8,28,.5); --accent: #6b8cff; --accent-ink: #060b24;
+    --ok: #4ade9a; --bad: #ff7b72; --warn: #f2c35b; --off: #7a84a8; --nav-h: 66px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overscroll-behavior: none; }
-  body { background: #071b25; color: var(--ink); font: 16px/1.55 "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { background: #070b20; color: var(--ink); font: 16px/1.55 "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
   /* خلفية متدرجة ثابتة بألوان متناسقة (تيل وأزرق) */
   body::before { content: ""; position: fixed; inset: 0; z-index: -1;
-    background: radial-gradient(60% 40% at 85% 0%, rgba(92,200,232,.32), transparent 70%),
-                radial-gradient(55% 45% at 0% 35%, rgba(34,120,150,.38), transparent 70%),
-                radial-gradient(60% 40% at 80% 100%, rgba(74,222,154,.16), transparent 70%),
-                linear-gradient(180deg, #0a2431, #071720); }
+    background: radial-gradient(60% 40% at 85% 0%, rgba(107,140,255,.32), transparent 70%),
+                radial-gradient(55% 45% at 0% 35%, rgba(70,60,200,.34), transparent 70%),
+                radial-gradient(60% 40% at 80% 100%, rgba(150,110,255,.16), transparent 70%),
+                linear-gradient(180deg, #0a1030, #060a1e); }
   h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
   h2 { font-size: 1.05rem; }
   h3 { font-size: .82rem; color: var(--dim); font-weight: 600; letter-spacing: .02em; }
@@ -28,7 +28,7 @@
   #app { min-height: 100dvh; display: flex; flex-direction: column; }
   .glass { background: var(--glass); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
            box-shadow: 0 8px 28px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08); }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(17,44,58,.92); } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(18,24,60,.94); } }
 
   header.top { position: sticky; top: 0; z-index: 10; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 10px;
                border-width: 0 0 1px; border-radius: 0 0 20px 20px; }
@@ -50,26 +50,26 @@
 
   input, select { font: inherit; font-size: 16px; padding: 12px 14px; min-height: 48px; border: 1px solid var(--edge); border-radius: 14px; background: var(--field); color: var(--ink);
                   flex: 1 1 160px; min-width: 0; direction: ltr; text-align: left; }
-  input::placeholder { color: #7f98a7; }
+  input::placeholder { color: #7c88b0; }
   input.ar { direction: rtl; text-align: right; }
   select { direction: rtl; text-align: right; }
-  select option { background: #0f2f3e; color: var(--ink); }
+  select option { background: #141b46; color: var(--ink); }
   button { font: inherit; color: var(--ink); min-height: 48px; padding: 10px 16px; border-radius: 14px; border: 1px solid var(--edge); background: var(--glass-2); cursor: pointer;
            touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .12s ease-out, background-color .15s ease-out; }
   button:active { transform: scale(.97); }
-  button.main { background: linear-gradient(180deg, #7bd8f0, var(--accent)); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
+  button.main { background: linear-gradient(180deg, #93a9ff, var(--accent)); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
   button.danger { color: var(--bad); border-color: rgba(255,123,114,.5); background: rgba(255,123,114,.12); }
-  button.soft { background: rgba(92,200,232,.16); border-color: rgba(92,200,232,.35); color: #bfeaf6; font-weight: 600; }
+  button.soft { background: rgba(107,140,255,.16); border-color: rgba(107,140,255,.35); color: #cfd8ff; font-weight: 600; }
   button.wide { flex: 1 1 100%; }
   button:disabled { opacity: .5; }
   button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  @media (hover: hover) and (pointer: fine) { button:hover { background: rgba(255,255,255,.2); } button.main:hover { filter: brightness(1.08); background: linear-gradient(180deg, #7bd8f0, var(--accent)); } }
+  @media (hover: hover) and (pointer: fine) { button:hover { background: rgba(255,255,255,.2); } button.main:hover { filter: brightness(1.08); background: linear-gradient(180deg, #93a9ff, var(--accent)); } }
 
   .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; font-size: .8rem; font-weight: 600; white-space: nowrap; background: rgba(255,255,255,.08); color: var(--dim); }
   .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  .pill.on { color: var(--ok); background: rgba(74,222,154,.14); }
+  .pill.on { color: var(--ok); background: rgba(150,110,255,.14); }
   .pill.on.live::before { animation: pulse 1.6s ease-out infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,154,.7); } 100% { box-shadow: 0 0 0 8px rgba(74,222,154,0); } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(150,110,255,.7); } 100% { box-shadow: 0 0 0 8px rgba(74,222,154,0); } }
   .pill.off { color: var(--bad); background: rgba(255,123,114,.14); }
   .pill.idle { color: var(--warn); background: rgba(242,195,91,.14); }
   .pill.warn { color: var(--warn); background: rgba(242,195,91,.14); white-space: normal; }
@@ -87,10 +87,38 @@
   .summary { border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .summary strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
 
+
+  /* وضع لايت + عمق للزجاج (كور ملوّنة وراء الكروت عشان التغبيش يبان) */
+  :root[data-theme="light"] { --ink: #141a3a; --dim: #55608a; --glass: rgba(255,255,255,.62); --glass-2: rgba(255,255,255,.85); --edge: rgba(30,40,110,.18);
+    --field: rgba(255,255,255,.9); --accent: #2f4fd8; --accent-ink: #ffffff; --ok: #12935c; --bad: #d23b32; --warn: #b9831a; --off: #78829f; }
+  :root[data-theme="light"] body { background: #eceffb; }
+  :root[data-theme="light"] body::before { background: radial-gradient(60% 40% at 85% 0%, rgba(47,79,216,.22), transparent 70%), radial-gradient(55% 45% at 0% 35%, rgba(120,140,255,.28), transparent 70%), linear-gradient(180deg, #f1f3fd, #dde3f8); }
+  :root[data-theme="light"] select option { background: #ffffff; color: #141a3a; }
+  :root[data-theme="light"] input::placeholder { color: #7480a8; }
+  :root[data-theme="light"] .glass { box-shadow: 0 8px 24px rgba(30,40,110,.12), inset 0 1px 0 rgba(255,255,255,.7); }
+  .glass { background-image: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.02)); }
+  body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(180px 180px at 12% 30%, rgba(107,140,255,.35), transparent 70%), radial-gradient(220px 220px at 92% 58%, rgba(150,110,255,.22), transparent 70%), radial-gradient(200px 200px at 25% 88%, rgba(120,140,255,.22), transparent 70%); }
+  :root[data-theme="light"] body::after { opacity: .55; }
+  #screenView { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: rgba(5,8,24,.96); padding-top: env(safe-area-inset-top); }
+  #screenView .sbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+  #screenView .sbar strong { flex: 1; }
+  #screenView .sst { font-size: .85rem; color: var(--dim); }
+  #screenView .sbody { flex: 1; display: grid; place-items: center; overflow: auto; padding: 8px; }
+  #screenView .sctl { margin: 6px 10px calc(10px + env(safe-area-inset-bottom)); padding: 8px; display: grid; gap: 8px; }
+  #screenView .srow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  #screenView .srow input { flex: 1 1 140px; min-width: 0; }
+  #screenView .srow button, #screenView .srow select { flex: 0 0 auto; }
+  #screenView img { cursor: crosshair; touch-action: manipulation; }
+  #screenView img { max-width: 100%; max-height: 100%; border-radius: 10px; border: 1px solid var(--edge); background: #000; }
+  .lookbar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lookbar button { flex: 1 1 140px; }
   .branch { border-radius: 20px; overflow: hidden; }
+  .branch.dragging { transform: scale(1.02); box-shadow: 0 14px 36px rgba(0,0,0,.45); border-color: var(--accent); z-index: 5; position: relative; }
+  .branch .bhead { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
   .bhead { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-radius: 0; background: transparent; text-align: right; min-height: 72px; }
-  .bnum { position: relative; flex: none; width: 46px; height: 46px; border-radius: 14px; background: rgba(92,200,232,.16); color: #bfeaf6; display: grid; place-items: center; font-weight: 700; font-size: 1.15rem; }
-  .bnum::after { content: ""; position: absolute; top: -3px; inset-inline-start: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--off); border: 2px solid #0b2634; }
+  .bnum { position: relative; flex: none; width: 46px; height: 46px; border-radius: 14px; background: rgba(107,140,255,.16); color: #cfd8ff; display: grid; place-items: center; font-weight: 700; font-size: 1.15rem; }
+  .bnum::after { content: ""; position: absolute; top: -3px; inset-inline-start: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--off); border: 2px solid #0c1232; }
   .branch[data-state="online"] .bnum::after { background: var(--ok); }
   .branch[data-state="recent"] .bnum::after { background: var(--warn); }
   .btext { flex: 1; min-width: 0; display: grid; gap: 3px; }
@@ -118,12 +146,12 @@
   nav.tabs { position: fixed; inset-inline: 10px; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 10; max-width: 620px; margin-inline: auto; border-radius: 22px; display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px; }
   nav.tabs button { min-height: calc(var(--nav-h) - 8px); border: 0; border-radius: 18px; background: transparent; display: grid; gap: 2px; place-items: center; align-content: center; font-size: .72rem; color: var(--dim); padding: 6px 2px; position: relative; }
   nav.tabs svg { width: 23px; height: 23px; }
-  nav.tabs button[aria-selected="true"] { color: var(--accent); font-weight: 700; background: rgba(92,200,232,.14); }
+  nav.tabs button[aria-selected="true"] { color: var(--accent); font-weight: 700; background: rgba(107,140,255,.14); }
   .badge { position: absolute; top: 4px; inset-inline-end: 18%; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--bad); color: #fff; font-size: .7rem; font-weight: 700; display: grid; place-items: center; }
 
   #msg { position: fixed; inset-inline: 14px; bottom: calc(var(--nav-h) + max(10px, env(safe-area-inset-bottom)) + 14px); z-index: 20; max-width: 612px; margin-inline: auto;
          padding: 12px 16px; border-radius: 16px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .18s ease-out, transform .18s ease-out;
-         background: rgba(10,36,49,.92); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+         background: rgba(14,20,52,.92); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 8px 30px rgba(0,0,0,.4); }
   #msg.show { opacity: 1; transform: none; }
   #msg.err { border-color: var(--bad); color: #ffd3cf; }
   #msg.good { border-color: var(--ok); color: #c9f6de; }
@@ -131,8 +159,8 @@
   body.logged-out #msg { bottom: 24px; }
 
   #loginBox { min-height: 100dvh; display: grid; align-content: center; gap: 20px; padding: 24px; max-width: 440px; margin: 0 auto; padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: max(24px, env(safe-area-inset-bottom)); }
-  .logo { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(145deg, #7bd8f0, #2a86a6); }
-  .logo svg { width: 40px; height: 40px; stroke: #04202b; stroke-width: 2.2; }
+  .logo { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(145deg, #93a9ff, #3a4fd0); }
+  .logo svg { width: 40px; height: 40px; stroke: #060b24; stroke-width: 2.2; }
   #loginBox h1 { font-size: 1.6rem; }
   #loginBox form { display: grid; gap: 10px; padding: 16px; border-radius: 22px; }
   #loginBox input { flex: none; width: 100%; }
@@ -143,7 +171,7 @@
 <body class="logged-out">
 
 <section id="loginBox">
-  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#7bd8f0"/><circle cx="15" cy="12" r="2" fill="#7bd8f0"/><circle cx="11" cy="17" r="2" fill="#7bd8f0"/></svg></div>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#93a9ff"/><circle cx="15" cy="12" r="2" fill="#93a9ff"/><circle cx="11" cy="17" r="2" fill="#93a9ff"/></svg></div>
   <div><h1>إدارة خير زمان</h1><div class="dim">ادخل بحساب الأدمن عشان تتحكم في كل الفروع.</div></div>
   <form id="loginForm" class="glass">
     <input id="email" type="email" value="admin@kheirzaman.app" autocomplete="username" aria-label="الإيميل">
@@ -176,6 +204,7 @@
           <div class="row"><span style="flex:1 1 100%">الإعدادات والميديا</span><button class="soft" style="flex:1" data-b="settings-on">فتح</button><button style="flex:1" data-b="settings-off">قفل</button></div>
           <div class="row"><span style="flex:1 1 100%">البرنامج</span><button class="soft" style="flex:1" data-b="app-on">تشغيل</button><button class="danger" style="flex:1" data-b="app-off">إيقاف الكل</button></div>
           <button class="wide" data-b="pull">تحديث الأصناف من أول للكل</button>
+          <button class="wide" data-b="media">تحديث الميديا للكل</button>
         </div>
       </section>
       <section class="card glass">
@@ -211,7 +240,16 @@
       <div id="pres" style="display: grid; gap: 10px;"></div>
     </div>
 
+    <div id="screenView" hidden><div class="sbar glass"><strong id="svTitle"></strong><span class="sst" id="svStatus"></span><button id="svClose">إغلاق</button></div>
+      <div class="sbody"><img id="svImg" alt="" hidden><div class="dim" id="svWait">مستني الصورة من الفرع</div></div>
+      <div class="sctl glass">
+        <div class="srow"><select id="svMode"><option value="click">نقرة</option><option value="dbl">نقرتين</option><option value="ctx">كليك يمين</option></select>
+          <input id="svText" type="text" placeholder="اكتب النص اللي عايز تبعته للفرع" autocomplete="off"><button id="svSend">إرسال النص</button></div>
+        <div class="srow"><button data-sk="Enter">Enter</button><button data-sk="Backspace">مسح حرف</button><button data-sk="Escape">Esc</button><button data-sk="Tab">Tab</button><button data-sk="Delete">Delete</button><button data-sk="ArrowUp">فوق</button><button data-sk="ArrowDown">تحت</button><button data-sk="ArrowLeft">شمال</button><button data-sk="ArrowRight">يمين</button><button data-sk="Win">Win</button><button data-sk="F5">F5</button>
+          <button data-ss="-300">تمرير لأعلى</button><button data-ss="300">تمرير لأسفل</button></div></div></div>
     <div class="tab" id="tab-more" hidden>
+      <div class="card glass"><h2>المظهر واللغة</h2>
+        <div class="lookbar"><button class="soft" id="themeBtn">الوضع: دارك</button><button class="soft" id="langBtn">اللغة: عربي</button></div></div>
       <section class="card glass">
         <h2>إشعارات تعديل الفروع</h2>
         <div class="dim">لما أي فرع يدخل أو يعدّل أسعار أو ميديا، التطبيق بيبعتلك إشعار وهو مفتوح. لو التطبيق مقفول تماماً الإشعار مش هيوصل، ده محتاج خدمة Firebase.</div>
@@ -246,7 +284,7 @@
 
   <nav class="tabs glass" role="tablist" aria-label="التنقل">
     <button role="tab" aria-selected="true" data-tab="branches"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>الفروع</button>
-    <button role="tab" aria-selected="false" data-tab="bulk"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#0a2431"/><circle cx="15" cy="12" r="2" fill="#0a2431"/><circle cx="8" cy="18" r="2" fill="#0a2431"/></svg>الكل</button>
+    <button role="tab" aria-selected="false" data-tab="bulk"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#0a1030"/><circle cx="15" cy="12" r="2" fill="#0a1030"/><circle cx="8" cy="18" r="2" fill="#0a1030"/></svg>الكل</button>
     <button role="tab" aria-selected="false" data-tab="log"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>السجل<span class="badge" id="logBadge" hidden>0</span></button>
     <button role="tab" aria-selected="false" data-tab="prices"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>الأسعار</button>
     <button role="tab" aria-selected="false" data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>المزيد</button>
@@ -412,7 +450,7 @@ async function loadPresence() {
 }
 function stateOf(u) {
   const p = presence[u.branch_id];
-  if (!p) return { s: 'never', text: 'لسه مفيش نبضة من الفرع', cls: '' };
+  if (!p) return { s: 'never', text: 'غير متصل — لسه مفيش نبضة', cls: '' };
   const secs = (Date.now() - new Date(p.last_seen)) / 1000;
   if (secs <= ONLINE_SECS) return { s: 'online', text: 'متصل الآن', cls: 'on live' };
   if (secs <= 900) return { s: 'recent', text: 'آخر ظهور ' + ago(p.last_seen), cls: 'idle' };
@@ -432,10 +470,43 @@ function paintPresence() {
   $('onCount').textContent = String(on);
 }
 
+
+// ---------- ترتيب الفروع: اضغط مطوّلًا على الفرع واسحبه لمكانه ----------
+function applyOrder(users) {
+  let saved = []; try { saved = JSON.parse(localStorage.getItem('khz_order') || '[]'); } catch (e) { /* مش مهم */ }
+  const rank = (u) => { const i = saved.indexOf(u.branch_id); return i < 0 ? 1000 + (parseInt(branchNum(u.branch_id), 10) || 0) : i; };
+  return users.slice().sort((a, b) => rank(a) - rank(b));
+}
+function draw(users) { draw0(applyOrder(users)); enableReorder(); }
+function enableReorder() {
+  const box = $('branches'); let timer = null, drag = null, sx = 0, sy = 0, swallow = false;
+  const stop = () => { clearTimeout(timer); timer = null; };
+  box.querySelectorAll('.branch').forEach((card) => {
+    const head = card.querySelector('.bhead');
+    head.addEventListener('pointerdown', (e) => {
+      sx = e.clientX; sy = e.clientY; stop();
+      timer = setTimeout(() => { drag = card; card.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(30); }, 450);
+    });
+    head.addEventListener('click', (e) => { if (swallow) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (!drag) { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) stop(); return; }
+    const over = [...box.querySelectorAll('.branch:not(.dragging)')].find((c) => { const r = c.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; });
+    if (over) box.insertBefore(drag, over); else box.appendChild(drag);
+  });
+  box.addEventListener('touchmove', (e) => { if (drag) e.preventDefault(); }, { passive: false });
+  const end = () => {
+    stop(); if (!drag) return;
+    drag.classList.remove('dragging'); drag = null; swallow = true; setTimeout(() => { swallow = false; }, 400);
+    try { localStorage.setItem('khz_order', JSON.stringify([...box.querySelectorAll('.branch')].map((c) => c.dataset.bid))); } catch (e) { /* مش مهم */ }
+  };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+}
+
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const sw = (act, label, on) => `<button class="sw" role="switch" aria-checked="${on}" data-a="${act}"><span>${label}</span><span class="state">${on ? 'مفتوح' : 'مقفول'}</span><span class="track"><i></i></span></button>`;
 
-function draw(users) {
+function draw0(users) {
   const box = $('branches'); box.innerHTML = '';
   users.forEach((u) => {
     const c = controls[u.branch_id] || { enabled: true, message: '', force_pull: 0, allow_prices: true, allow_offers: true, allow_settings: true };
@@ -447,7 +518,7 @@ function draw(users) {
         <span class="btext"><strong></strong><span class="dim ago"></span>
           <span class="chips">
             <span class="pill presence"></span>
-            <span class="pill ${c.enabled ? 'on' : 'off'}">${c.enabled ? 'البرنامج شغّال' : 'البرنامج متوقف'}</span>
+            <span class="pill ${c.enabled ? 'on' : 'off'}">${c.enabled ? 'التشغيل مسموح' : 'التشغيل متوقف من الإدارة'}</span>
             ${u.disabled ? '<span class="pill off">الحساب موقوف</span>' : ''}
           </span>
         </span>${CHEV}
@@ -463,6 +534,8 @@ function draw(users) {
         <div class="group"><h3>التحكم</h3>
           <button data-a="toggle-app" class="${c.enabled ? 'danger' : 'main'}">${c.enabled ? 'إيقاف البرنامج في الفرع' : 'تشغيل البرنامج في الفرع'}</button>
           <button data-a="pull">تحديث الأصناف من أول وجديد</button>
+          <button data-a="media">تحديث الميديا الآن</button>
+          <button data-screen class="soft">عرض الشاشة والتحكم</button>
           <button data-a="toggle-acc">${u.disabled ? 'تفعيل الحساب' : 'إيقاف الحساب (منع الدخول)'}</button>
         </div>
         <div class="group"><h3>رسالة للموظف</h3>
@@ -546,6 +619,7 @@ async function act(a, u, c, card, btn) {
     else if (a === 'perm-offers') { await saveControl(bid, { allow_offers: c.allow_offers === false }); what = (c.allow_offers === false ? 'فتح' : 'قفل') + ' رفع العروض على ' + n; }
     else if (a === 'perm-settings') { await saveControl(bid, { allow_settings: c.allow_settings === false }); what = (c.allow_settings === false ? 'فتح' : 'قفل') + ' الإعدادات والميديا على ' + n; }
     else if (a === 'pull') { await saveControl(bid, { force_pull: (c.force_pull || 0) + 1 }); what = 'طلب تحديث الأصناف من أول على ' + n; }
+    else if (a === 'media') { await saveControl(bid, { force_media: (c.force_media || 0) + 1 }); what = 'طلب تحديث الميديا على ' + n; }
     else if (a === 'look') { await saveControl(bid, { force_theme: card.querySelector('.thsel').value, force_lang: card.querySelector('.lgsel').value }); what = 'غيّر الشكل واللغة على ' + n; }
     else if (a === 'localuser') {
       const name = card.querySelector('.lu').value.trim(), pass = card.querySelector('.lp').value;
@@ -578,13 +652,13 @@ async function bulk(kind, btn) {
       const c = controls[id] || {};
       return ({ 'prices-off': { allow_prices: false }, 'prices-on': { allow_prices: true }, 'offers-off': { allow_offers: false }, 'offers-on': { allow_offers: true },
         'settings-off': { allow_settings: false }, 'settings-on': { allow_settings: true }, 'app-off': { enabled: false }, 'app-on': { enabled: true },
-        'pull': { force_pull: (c.force_pull || 0) + 1 } })[kind];
+        'pull': { force_pull: (c.force_pull || 0) + 1 }, 'media': { force_media: (c.force_media || 0) + 1 } })[kind];
     };
     let ok = 0, bad = 0;
     say('بنفّذ...');
     for (const u of list) { try { await saveControl(u.branch_id, bodyFor(u.branch_id)); ok++; } catch (e) { bad++; } }
     const names = { 'prices-off': 'قفل رفع الأسعار', 'prices-on': 'فتح رفع الأسعار', 'offers-off': 'قفل رفع العروض', 'offers-on': 'فتح رفع العروض',
-      'settings-off': 'قفل الإعدادات والميديا', 'settings-on': 'فتح الإعدادات والميديا', 'app-off': 'إيقاف البرنامج', 'app-on': 'تشغيل البرنامج', 'pull': 'تحديث الأصناف من أول' };
+      'settings-off': 'قفل الإعدادات والميديا', 'settings-on': 'فتح الإعدادات والميديا', 'app-off': 'إيقاف البرنامج', 'app-on': 'تشغيل البرنامج', 'pull': 'تحديث الأصناف من أول', 'media': 'تحديث الميديا' };
     logAdmin(names[kind] + ' على كل الفروع');
     say(bad ? ('اتنفذ على ' + ok + ' فرع، وفشل على ' + bad + '. جرّب تاني.') : ('تم على كل الفروع (' + ok + ').'), bad ? 'err' : 'good');
     await load();
@@ -822,6 +896,116 @@ $('bulkMsgBtn').addEventListener('click', bulkMessage);
 $('bulkLookBtn').addEventListener('click', bulkLook);
 $('updBtn').addEventListener('click', (ev) => updUpload(ev.currentTarget));
 $('pqForm').addEventListener('submit', (e) => { e.preventDefault(); searchPrices(); });
+
+// ---------- المظهر (دارك/لايت) واللغة (عربي/إنجليزي) ----------
+const EN_DICT = {"إدارة خير زمان": "Kheir Zaman Admin", "ادخل بحساب الأدمن عشان تتحكم في كل الفروع": "Sign in as admin to control all branches", "الإيميل": "Email", "كلمة سر الأدمن": "Admin password", "كلمة السر": "Password", "دخول": "Sign in", "تحديث القايمة": "Refresh list", "خروج": "Sign out", "الفروع المتصلة دلوقتي": "Branches online now", "من": "of", "تحديث تلقائي": "Auto refresh", "مفيش فروع لسه. ضيف فرع من تبويب": "No branches yet. Add one from the tab", "المزيد": "More", "كل الفروع مرة واحدة": "All branches at once", "الأوامر دي بتتنفذ على": "These commands apply to", "القفل بيتطبق من السيرفر، فمحدش يقدر يتخطاه": "Locks are enforced by the server and cannot be bypassed", "رفع الأسعار": "Price upload", "رفع العروض": "Offers upload", "الإعدادات والميديا": "Settings and media", "فتح": "Open", "قفل": "Lock", "البرنامج": "Program", "تشغيل": "Start", "إيقاف الكل": "Stop all", "تحديث الأصناف من أول للكل": "Re-sync items for all", "تحديث الميديا للكل": "Update media for all", "تحديث الميديا الآن": "Update media now", "رسالة لكل الفروع": "Message to all branches", "اكتب الرسالة (سيبها فاضية لمسح الرسائل)": "Type a message (leave empty to clear)", "إرسال للكل": "Send to all", "الشكل واللغة للكل": "Look and language for all", "الشكل: الموظف يختار": "Theme: staff choose", "الشكل: دارك للكل": "Theme: dark for all", "الشكل: لايت للكل": "Theme: light for all", "اللغة: الموظف يختار": "Language: staff choose", "اللغة: عربي للكل": "Language: Arabic for all", "اللغة: إنجليزي للكل": "Language: English for all", "تطبيق على الكل": "Apply to all", "سجل النشاط": "Activity log", "مين دخل، وإمتى، وعدّل إيه، ومن أنهي عنوان. بيتحدّث لوحده": "Who signed in, when, what they changed and from which address. Updates by itself", "كل الفروع": "All branches", "كل الأنواع": "All types", "نوع": "Type", "الدخول": "Sign-ins", "تعديل الأسعار": "Price edits", "الميديا": "Media", "أوامر الأدمن": "Admin commands", "الأسعار وسجل التغييرات": "Prices and change history", "كود الصنف أو جزء من اسمه": "Item code or part of its name", "بحث": "Search", "إشعارات تعديل الفروع": "Branch activity notifications", "تشغيل الإشعارات": "Enable notifications", "الإشعارات شغّالة": "Notifications on", "تحديث البرنامج على كل الأجهزة": "Update the program on all devices", "رفع التحديث": "Upload update", "الميديا المشتركة (فيديو / مجلة / شريط)": "Shared media (video / magazine / ticker)", "إضافة فرع جديد": "Add a new branch", "كلمة سر الفرع (8 حروف على الأقل)": "Branch password (8+ characters)", "إضافة": "Add", "كلمة سر جديدة (8 حروف على الأقل)": "New password (8+ characters)", "تغيير": "Change", "الفروع": "Branches", "الكل": "All", "السجل": "Log", "الأسعار": "Prices", "متصل الآن": "Online now", "آخر ظهور": "Last seen", "غير متصل — لسه مفيش نبضة": "Offline — no heartbeat yet", "غير متصل — آخر ظهور": "Offline — last seen", "آخر تسجيل دخول": "Last sign-in", "لسه ما دخلش": "Never signed in", "نسخة": "Version", "مفتوح": "Open", "مقفول": "Locked", "التشغيل مسموح": "Run allowed", "التشغيل متوقف من الإدارة": "Stopped by admin", "الحساب موقوف": "Account suspended", "الصلاحيات": "Permissions", "التحكم": "Control", "إيقاف البرنامج في الفرع": "Stop the program at the branch", "تشغيل البرنامج في الفرع": "Start the program at the branch", "تحديث الأصناف من أول وجديد": "Re-sync items from scratch", "تفعيل الحساب": "Enable account", "إيقاف الحساب (منع الدخول)": "Suspend account (block sign-in)", "رسالة للموظف": "Message to staff", "رسالة تظهر فوق الشاشة (سيبها فاضية لمسحها)": "Message shown on screen (leave empty to clear)", "إرسال الرسالة": "Send message", "الشكل واللغة": "Look and language", "الشكل: دارك": "Theme: dark", "الشكل: لايت": "Theme: light", "اللغة: عربي": "Language: Arabic", "اللغة: إنجليزي": "Language: English", "حفظ الشكل واللغة": "Save look and language", "دخول الإدارة جوه برنامج الفرع": "Admin sign-in inside the branch program", "يوزر الإدارة": "Admin username", "باسورد الإدارة (6 حروف على الأقل)": "Admin password (6+ characters)", "تطبيق على الفرع": "Apply to branch", "كلمة سر الفرع": "Branch password", "تغيير كلمة السر": "Change password", "مسح الحساب": "Delete account", "اليوزر الحالي على الفرع": "Current username on branch", "لسه ما اتحددش من هنا": "Not set from here yet", "الرسالة الحالية": "Current message", "اضغط تاني للتأكيد: مسح نهائي": "Tap again to confirm: delete forever", "اضغط تاني للتأكيد: إيقاف الفرع": "Tap again to confirm: stop branch", "اضغط تاني للتأكيد: إيقاف كل الفروع": "Tap again to confirm: stop all branches", "اضغط تاني للتأكيد: نشر النسخة": "Tap again to confirm: publish version", "تسجيل الدخول غلط أو انتهت الجلسة": "Wrong sign-in or session expired", "الحساب ده مش أدمن": "This account is not an admin", "كلمة السر لازم تكون 8 حروف أو أكتر": "Password must be 8 characters or more", "التطبيق مش قادر يوصل للسيرفر. اتأكد من النت وجرّب تاني": "Cannot reach the server. Check the internet and try again", "حصلت مشكلة غير متوقعة. جرّب تاني": "Unexpected problem. Try again", "سبب السيرفر": "Server reason", "الجلسة انتهت، ادخل تاني": "Session ended, sign in again", "بدخّلك": "Signing you in", "دخل الأدمن للوحة التحكم": "Admin opened the dashboard", "من لحظات": "just now", "مفيش نتيجة": "No results", "سجل التغييرات": "Change history", "مفيش نشاط متسجل لسه": "No activity recorded yet", "تم": "Done", "بنفّذ": "Working", "اتحدّثت القايمة": "List refreshed", "الأدمن": "Admin", "أوقف البرنامج على": "Stopped the program on", "شغّل البرنامج على": "Started the program on", "طلب تحديث الميديا على": "Requested media update on", "طلب تحديث الأصناف من أول على": "Requested item re-sync on", "بعت رسالة لـ": "Sent a message to", "على كل الفروع": "on all branches", "دخل البرنامج لأول مرة": "Opened the program for the first time", "دخل البرنامج (رجع اتصل)": "Opened the program (reconnected)", "عدّل": "Edited", "صنف": "items", "تحديث الأصناف من أول": "Item re-sync", "تحديث الميديا": "Media update", "فرع": "Branch", "فروع": "branches", "المظهر واللغة": "Look and language", "الوضع: دارك": "Mode: dark", "الوضع: لايت": "Mode: light", "كود": "Code", "خصم": "Discount", "عرض": "Offer", "كان": "was", "اتعدّل": "edited", "اتمسح": "deleted"};
+const EN_RULES = [["من لحظات", "just now"], ["من (\\d+) دقيقة", "$1 min ago"], ["من (\\d+) ساعة", "$1 h ago"], ["من (\\d+) يوم", "$1 d ago"], ["فرع (\\d+)", "Branch $1"]];
+const EN_KEYS = Object.keys(EN_DICT).sort((a, b) => b.length - a.length);
+let uiLang = 'ar', trBusy = false;
+function toEn(str) {
+  const t = str.trim();
+  if (Object.prototype.hasOwnProperty.call(EN_DICT, t)) return str.replace(t, EN_DICT[t]);   // كلمة قصيرة: مطابقة كاملة بس
+  let out = str;
+  EN_RULES.forEach((r) => { out = out.replace(new RegExp(r[0], 'g'), r[1]); });
+  EN_KEYS.forEach((k) => { if (k.length >= 10 && out.indexOf(k) >= 0) out = out.split(k).join(EN_DICT[k]); });
+  return out;
+}
+function trTree(root) {
+  if (trBusy) return; trBusy = true;
+  try {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach((n) => {
+      const v = n.nodeValue; if (!v || !v.trim()) return;
+      if (uiLang === 'en') { if (/[\u0600-\u06FF]/.test(v)) { n.__ar = v; n.nodeValue = toEn(v); } }
+      else if (n.__ar !== undefined) { n.nodeValue = n.__ar; delete n.__ar; }
+    });
+    (root.querySelectorAll ? root.querySelectorAll('[placeholder]') : []).forEach((el) => {
+      const ph = el.getAttribute('placeholder');
+      if (uiLang === 'en' && /[\u0600-\u06FF]/.test(ph)) { el.__arph = ph; el.setAttribute('placeholder', toEn(ph)); }
+      else if (uiLang === 'ar' && el.__arph !== undefined) { el.setAttribute('placeholder', el.__arph); delete el.__arph; }
+    });
+  } finally { trBusy = false; }
+}
+function applyLook() {
+  const th = localStorage.getItem('khz_theme') || 'dark'; uiLang = localStorage.getItem('khz_lang') || 'ar';
+  document.documentElement.setAttribute('data-theme', th);
+  document.documentElement.lang = uiLang; document.documentElement.dir = uiLang === 'en' ? 'ltr' : 'rtl';
+  const tb = $('themeBtn'), lb = $('langBtn');
+  if (tb) tb.textContent = th === 'dark' ? 'الوضع: دارك' : 'الوضع: لايت';
+  if (lb) lb.textContent = uiLang === 'ar' ? 'اللغة: عربي' : 'اللغة: إنجليزي';
+  trTree(document.body);
+}
+$('themeBtn').addEventListener('click', () => { try { localStorage.setItem('khz_theme', (localStorage.getItem('khz_theme') || 'dark') === 'dark' ? 'light' : 'dark'); } catch (e) { /* مش مهم */ } applyLook(); });
+$('langBtn').addEventListener('click', () => { try { localStorage.setItem('khz_lang', (localStorage.getItem('khz_lang') || 'ar') === 'ar' ? 'en' : 'ar'); } catch (e) { /* مش مهم */ } applyLook(); });
+
+// ---------- عرض الشاشة والتحكم في الفرع (بالطلب، لمدة قصيرة بتتجدد وانت فاتحها) ----------
+let svBid = null, svPoll = null, svRenew = null, svBusy = false, svSeq = 0, svQueue = Promise.resolve(), svEtag = '', svEtagAt = 0;
+const svPatch = (body) => api('/rest/v1/branch_control?branch_id=eq.' + encodeURIComponent(svBid), { method: 'PATCH', body: JSON.stringify(body), headers: { Prefer: 'return=minimal' } });
+const svRequest = (on) => svPatch({ screen_until: on ? new Date(Date.now() + 3 * 60 * 1000).toISOString() : null });
+function svSend(cmds) {
+  if (!svBid) return;
+  const payload = { remote_cmd: { seq: Date.now() * 1000 + (svSeq++ % 1000), t: Date.now(), cmds } };
+  svQueue = svQueue.then(() => svPatch(payload)).catch((e) => fail(e));
+}
+async function svTick() {
+  if (!svBid || svBusy) return; svBusy = true;
+  try {
+    const res = await fetch(URL_BASE + '/storage/v1/object/authenticated/media/screen/' + encodeURIComponent(svBid) + '/frame.jpg?cb=' + Date.now(),
+      { headers: { apikey: ANON, Authorization: 'Bearer ' + token }, cache: 'no-store' });
+    if (res.ok) {
+      const tag = (res.headers.get('etag') || '') + (res.headers.get('last-modified') || '');
+      if (tag !== svEtag) { svEtag = tag; svEtagAt = Date.now(); }
+      const blob = await res.blob(), old = $('svImg').src;
+      $('svImg').src = URL.createObjectURL(blob); if (old && old.indexOf('blob:') === 0) URL.revokeObjectURL(old);
+      $('svImg').hidden = false; $('svWait').hidden = true;
+      $('svStatus').textContent = (Date.now() - svEtagAt < 15000) ? 'مباشر' : 'الصورة قديمة';
+    } else if (Date.now() - svEtagAt > 15000) {
+      $('svStatus').textContent = 'مستني الفرع'; $('svImg').hidden = true; $('svWait').hidden = false;
+      $('svWait').textContent = 'مستني الصورة من الفرع. الفرع لازم يكون متصل وعليه آخر نسخة من البرنامج.';
+    }
+  } catch (e) { /* المحاولة الجاية */ }
+  svBusy = false;
+}
+async function svOpen(bid) {
+  try {
+    svBid = bid; svEtag = ''; svEtagAt = Date.now(); $('svTitle').textContent = 'فرع ' + branchNum(bid); $('svImg').hidden = true; $('svWait').hidden = false; $('svWait').textContent = 'مستني الصورة من الفرع'; $('svStatus').textContent = '';
+    $('screenView').hidden = false;
+    await svRequest(true);
+    logAdmin('فتح التحكم في شاشة فرع ' + branchNum(bid));
+    svPoll = setInterval(svTick, 1500); svRenew = setInterval(() => { svRequest(true).catch(() => {}); }, 60 * 1000); svTick();
+  } catch (e) { $('screenView').hidden = true; svBid = null; fail(e); }
+}
+async function svClose() {
+  clearInterval(svPoll); clearInterval(svRenew); svPoll = svRenew = null;
+  const b = svBid; $('screenView').hidden = true;
+  try { if (b) await svRequest(false); } catch (e) { /* السيرفر هيوقفها لوحده بعد دقايق */ }
+  svBid = null;
+}
+$('svClose').addEventListener('click', svClose);
+let svDown = null;
+$('svImg').addEventListener('pointerdown', (e) => { const r = e.currentTarget.getBoundingClientRect(); svDown = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; });
+$('svImg').addEventListener('pointerup', (e) => {
+  if (!svDown) return;
+  const r = e.currentTarget.getBoundingClientRect(); if (!r.width || !r.height) return;
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, d = svDown; svDown = null;
+  if (Math.hypot(x - d.x, y - d.y) > 0.02) svSend([{ t: 'drag', x: d.x, y: d.y, x2: x, y2: y }]);   // سحب (نقل نافذة، تحديد...)
+  else svSend([{ t: $('svMode').value, x, y }]);
+});
+$('svImg').addEventListener('dragstart', (e) => e.preventDefault());
+$('svSend').addEventListener('click', () => { const v = $('svText').value; if (!v) return; svSend([{ t: 'text', v }]); $('svText').value = ''; });
+$('svText').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('svSend').click(); } });
+$('screenView').addEventListener('click', (e) => {
+  const k = e.target.closest && e.target.closest('[data-sk]'); if (k) svSend([{ t: 'key', k: k.dataset.sk }]);
+  const sc = e.target.closest && e.target.closest('[data-ss]'); if (sc) svSend([{ t: 'scroll', x: 0.5, y: 0.5, dy: Number(sc.dataset.ss) }]);
+});
+document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-screen]'); if (!b) return; const card = b.closest('.branch'); if (card) svOpen(card.dataset.bid); });
+Object.assign(EN_DICT, { 'عرض الشاشة والتحكم': 'Remote view and control', 'إغلاق': 'Close', 'مباشر': 'Live', 'مستني الفرع': 'Waiting for branch', 'مستني الصورة من الفرع': 'Waiting for the branch screen',
+  'مستني الصورة من الفرع. الفرع لازم يكون متصل وعليه النسخة الجديدة من البرنامج.': 'Waiting for the branch screen. The branch must be online with the new program version.', 'شاهد شاشة فرع': 'Viewed the screen of branch', 'فتح التحكم في شاشة فرع': 'Opened remote control of branch', 'نقرة': 'Click', 'فوق': 'Up', 'تحت': 'Down', 'شمال': 'Left', 'يمين': 'Right', 'نقرتين': 'Double click', 'كليك يمين': 'Right click', 'إرسال النص': 'Send text', 'مسح حرف': 'Backspace', 'تمرير لأعلى': 'Scroll up', 'تمرير لأسفل': 'Scroll down', 'الصورة قديمة': 'Frame is old', 'مستني الصورة من الفرع. الفرع لازم يكون متصل وعليه آخر نسخة من البرنامج.': 'Waiting for the branch screen. The branch must be online with the latest program.' });
+EN_KEYS.length = 0; Object.keys(EN_DICT).sort((a, b) => b.length - a.length).forEach((k) => EN_KEYS.push(k));
+new MutationObserver((muts) => { if (trBusy || uiLang !== 'en') return; muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) trTree(n); else if (n.nodeType === 3 && n.parentNode) trTree(n.parentNode); })); })
+  .observe(document.body, { childList: true, subtree: true, characterData: false });
+applyLook();
 </script>
 </body>
 </html>

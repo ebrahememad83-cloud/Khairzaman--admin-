@@ -1,0 +1,19 @@
+{
+  "name": "khair-zaman-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "تطبيق إدارة خير زمان للموبايل",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.0"
+  }
+}

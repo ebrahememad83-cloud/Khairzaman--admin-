@@ -1,0 +1,9 @@
+{
+  "appId": "com.kheirzaman.admin",
+  "appName": "إدارة خير زمان",
+  "webDir": "www",
+  "android": { "adjustMarginsForEdgeToEdge": "auto" },
+  "plugins": {
+    "StatusBar": { "overlaysWebView": false, "backgroundColor": "#0f5c7a", "style": "DARK" }
+  }
+}

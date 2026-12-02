@@ -1,0 +1,427 @@
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@9.3.5: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 222 packages in 10s
+✔ Adding native android project in android in 39.55ms
+✔ add in 40.04ms
+✔ Copying web assets from www to android/app/src/main/assets/public in 2.68ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 379.09μs
+✔ copy android in 9.32ms
+✔ Updating Android plugins in 1.91ms
+[info] Found 2 Capacitor plugins for android:
+       @capacitor/local-notifications@7.0.7
+       @capacitor/status-bar@7.0.6
+✔ update android in 20.01ms
+✔ Syncing Gradle in 168.80μs
+[success] android platform added!
+Follow the Developer Workflow guide to get building:
+https://capacitorjs.com/docs/basics/workflow
+[log] xml(load) at /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/AndroidManifest.xml
+[log] xml(load) Found root namespaces in XML file: http://schemas.android.com/apk/res/android
+Generating assets for android
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-ldpi/ic_launcher.png (1.07 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-mdpi/ic_launcher.png (1.99 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-hdpi/ic_launcher.png (4.49 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png (7.49 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png (16.36 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png (29.33 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-ldpi/ic_launcher_round.png (2.21 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png (3.23 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png (5.63 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png (8.39 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png (15.94 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png (26.76 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-ldpi/ic_launcher_foreground.png (1.47 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png (2.17 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png (3.72 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png (5.52 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png (10.26 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png (15.34 KB)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-ldpi/ic_launcher_background.png (147 B)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-mdpi/ic_launcher_background.png (175 B)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-hdpi/ic_launcher_background.png (212 B)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xhdpi/ic_launcher_background.png (285 B)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_background.png (431 B)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png (558 B)
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+CREATE android icon /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable/splash.png (24.96 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-ldpi/splash.png (12.14 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-mdpi/splash.png (24.84 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-hdpi/splash.png (61.29 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-xhdpi/splash.png (156.64 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-xxhdpi/splash.png (246.01 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-xxxhdpi/splash.png (346.98 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-ldpi/splash.png (12.18 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-mdpi/splash.png (24.96 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-hdpi/splash.png (60.25 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-xhdpi/splash.png (151.88 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-xxhdpi/splash.png (237.83 KB)
+CREATE android splash /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-xxxhdpi/splash.png (340.06 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-night/splash.png (13.43 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-night-ldpi/splash.png (13.43 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-night-mdpi/splash.png (27.35 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-night-hdpi/splash.png (67.39 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-night-xhdpi/splash.png (167.88 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-night-xxhdpi/splash.png (265.13 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-land-night-xxxhdpi/splash.png (378.3 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-night-ldpi/splash.png (13.44 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-night-mdpi/splash.png (26.44 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-night-hdpi/splash.png (65.9 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-night-xhdpi/splash.png (164.25 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-night-xxhdpi/splash.png (256.08 KB)
+CREATE android splash-dark /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/app/src/main/res/drawable-port-night-xxxhdpi/splash.png (369.56 KB)
+
+
+Totals:
+android: 74 generated, 3.61 MB total
+10:        versionCode 6
+11:        versionName "1.0.6"
+✔ Copying web assets from www to android/app/src/main/assets/public in 4.42ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 672.19μs
+✔ copy android in 12.18ms
+✔ Updating Android plugins in 785.21μs
+[info] Found 2 Capacitor plugins for android:
+       @capacitor/local-notifications@7.0.7
+       @capacitor/status-bar@7.0.6
+✔ update android in 25.59ms
+[info] Sync finished in 0.053s
+Downloading https://services.gradle.org/distributions/gradle-8.11.1-all.zip
+.....................10%......................20%......................30%......................40%......................50%......................60%......................70%......................80%......................90%......................100%
+
+Welcome to Gradle 8.11.1!
+
+Here are the highlights of this release:
+ - Parallel load and store for Configuration Cache
+ - Java compilation errors at the end of the build output
+ - Consolidated report for warnings and deprecations
+
+For more details see https://docs.gradle.org/8.11.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Configure project :capacitor-cordova-android-plugins
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:javaPreCompileRelease
+> Task :capacitor-android:preBuild UP-TO-DATE
+> Task :capacitor-android:preReleaseBuild UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:preBuild UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:preReleaseBuild UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:writeReleaseAarMetadata
+> Task :capacitor-android:writeReleaseAarMetadata
+> Task :capacitor-local-notifications:preBuild UP-TO-DATE
+> Task :capacitor-local-notifications:preReleaseBuild UP-TO-DATE
+> Task :capacitor-status-bar:preBuild UP-TO-DATE
+> Task :capacitor-status-bar:preReleaseBuild UP-TO-DATE
+> Task :capacitor-local-notifications:writeReleaseAarMetadata
+> Task :capacitor-status-bar:writeReleaseAarMetadata
+> Task :app:generateReleaseResValues
+> Task :app:checkReleaseAarMetadata
+> Task :capacitor-android:generateReleaseResValues
+> Task :capacitor-android:generateReleaseResources
+> Task :capacitor-android:packageReleaseResources
+> Task :capacitor-cordova-android-plugins:generateReleaseResValues
+> Task :capacitor-cordova-android-plugins:generateReleaseResources
+> Task :capacitor-cordova-android-plugins:packageReleaseResources
+> Task :capacitor-local-notifications:generateReleaseResValues
+> Task :capacitor-local-notifications:generateReleaseResources
+> Task :capacitor-local-notifications:packageReleaseResources
+> Task :capacitor-status-bar:generateReleaseResValues
+> Task :capacitor-status-bar:generateReleaseResources
+> Task :capacitor-status-bar:packageReleaseResources
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :capacitor-android:extractDeepLinksRelease
+> Task :capacitor-cordova-android-plugins:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+> Task :capacitor-local-notifications:extractDeepLinksRelease
+> Task :capacitor-android:processReleaseManifest
+> Task :capacitor-status-bar:extractDeepLinksRelease
+> Task :capacitor-cordova-android-plugins:processReleaseManifest
+> Task :capacitor-status-bar:processReleaseManifest
+> Task :capacitor-local-notifications:processReleaseManifest
+> Task :capacitor-android:compileReleaseLibraryResources
+> Task :capacitor-android:parseReleaseLocalResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :capacitor-android:generateReleaseRFile
+> Task :capacitor-cordova-android-plugins:compileReleaseLibraryResources
+> Task :capacitor-cordova-android-plugins:parseReleaseLocalResources
+> Task :capacitor-local-notifications:parseReleaseLocalResources
+> Task :capacitor-cordova-android-plugins:generateReleaseRFile
+> Task :capacitor-local-notifications:generateReleaseRFile
+> Task :capacitor-local-notifications:compileReleaseLibraryResources
+> Task :capacitor-status-bar:compileReleaseLibraryResources
+> Task :capacitor-status-bar:parseReleaseLocalResources
+> Task :capacitor-android:javaPreCompileRelease
+> Task :capacitor-cordova-android-plugins:javaPreCompileRelease
+> Task :capacitor-status-bar:generateReleaseRFile
+> Task :app:mergeReleaseResources
+
+> Task :capacitor-android:compileReleaseJavaWithJavac
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :capacitor-cordova-android-plugins:compileReleaseJavaWithJavac NO-SOURCE
+> Task :capacitor-cordova-android-plugins:bundleLibCompileToJarRelease
+> Task :capacitor-android:bundleLibCompileToJarRelease
+> Task :capacitor-local-notifications:javaPreCompileRelease
+> Task :capacitor-status-bar:javaPreCompileRelease
+> Task :app:processReleaseResources
+
+> Task :capacitor-local-notifications:compileReleaseJavaWithJavac
+Note: /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/node_modules/@capacitor/local-notifications/android/src/main/java/com/capacitorjs/plugins/localnotifications/LocalNotificationsPlugin.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :capacitor-local-notifications:bundleLibCompileToJarRelease
+
+> Task :capacitor-status-bar:compileReleaseJavaWithJavac
+Note: /home/runner/work/Khairzaman--admin-/Khairzaman--admin-/node_modules/@capacitor/status-bar/android/src/main/java/com/capacitorjs/plugins/statusbar/StatusBar.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :capacitor-status-bar:bundleLibCompileToJarRelease
+> Task :app:extractProguardFiles
+> Task :app:compileReleaseJavaWithJavac
+> Task :capacitor-android:processReleaseJavaRes NO-SOURCE
+> Task :capacitor-android:bundleLibRuntimeToJarRelease
+> Task :capacitor-android:extractProguardFiles
+> Task :capacitor-android:createFullJarRelease
+> Task :capacitor-android:generateReleaseLintModel
+> Task :capacitor-cordova-android-plugins:processReleaseJavaRes NO-SOURCE
+> Task :capacitor-android:prepareLintJarForPublish
+> Task :capacitor-cordova-android-plugins:bundleLibRuntimeToJarRelease
+> Task :capacitor-cordova-android-plugins:extractProguardFiles
+> Task :capacitor-cordova-android-plugins:createFullJarRelease
+> Task :capacitor-cordova-android-plugins:generateReleaseLintModel
+> Task :capacitor-cordova-android-plugins:prepareLintJarForPublish
+> Task :capacitor-local-notifications:bundleLibRuntimeToJarRelease
+> Task :capacitor-local-notifications:processReleaseJavaRes NO-SOURCE
+> Task :capacitor-local-notifications:extractProguardFiles
+> Task :capacitor-local-notifications:createFullJarRelease
+> Task :capacitor-local-notifications:generateReleaseLintModel
+> Task :capacitor-local-notifications:prepareLintJarForPublish
+> Task :capacitor-status-bar:bundleLibRuntimeToJarRelease
+> Task :capacitor-status-bar:processReleaseJavaRes NO-SOURCE
+> Task :capacitor-status-bar:createFullJarRelease
+> Task :capacitor-status-bar:extractProguardFiles
+> Task :capacitor-status-bar:generateReleaseLintModel
+> Task :capacitor-status-bar:prepareLintJarForPublish
+> Task :app:generateReleaseLintVitalReportModel
+> Task :capacitor-local-notifications:mergeReleaseJniLibFolders
+> Task :capacitor-local-notifications:mergeReleaseNativeLibs NO-SOURCE
+> Task :capacitor-local-notifications:stripReleaseDebugSymbols NO-SOURCE
+> Task :capacitor-local-notifications:copyReleaseJniLibsProjectAndLocalJars
+> Task :capacitor-local-notifications:extractDeepLinksForAarRelease
+> Task :capacitor-local-notifications:extractReleaseAnnotations
+> Task :capacitor-local-notifications:mergeReleaseGeneratedProguardFiles
+> Task :capacitor-local-notifications:mergeReleaseConsumerProguardFiles
+> Task :capacitor-local-notifications:mergeReleaseShaders
+> Task :capacitor-local-notifications:compileReleaseShaders NO-SOURCE
+> Task :capacitor-local-notifications:generateReleaseAssets UP-TO-DATE
+> Task :capacitor-local-notifications:packageReleaseAssets
+> Task :capacitor-local-notifications:prepareReleaseArtProfile
+> Task :capacitor-status-bar:mergeReleaseJniLibFolders
+> Task :capacitor-status-bar:mergeReleaseNativeLibs NO-SOURCE
+> Task :capacitor-status-bar:stripReleaseDebugSymbols NO-SOURCE
+> Task :capacitor-status-bar:copyReleaseJniLibsProjectAndLocalJars
+> Task :capacitor-status-bar:extractDeepLinksForAarRelease
+> Task :capacitor-status-bar:extractReleaseAnnotations
+> Task :capacitor-status-bar:mergeReleaseGeneratedProguardFiles
+> Task :capacitor-status-bar:mergeReleaseConsumerProguardFiles
+> Task :capacitor-status-bar:mergeReleaseShaders
+> Task :capacitor-status-bar:compileReleaseShaders NO-SOURCE
+> Task :capacitor-status-bar:generateReleaseAssets UP-TO-DATE
+> Task :capacitor-status-bar:packageReleaseAssets
+> Task :capacitor-status-bar:prepareReleaseArtProfile
+> Task :capacitor-local-notifications:mergeReleaseJavaResource
+> Task :capacitor-status-bar:mergeReleaseJavaResource
+> Task :capacitor-local-notifications:syncReleaseLibJars
+> Task :capacitor-local-notifications:bundleReleaseLocalLintAar
+> Task :capacitor-status-bar:syncReleaseLibJars
+> Task :capacitor-status-bar:bundleReleaseLocalLintAar
+> Task :capacitor-android:mergeReleaseJniLibFolders
+> Task :capacitor-android:mergeReleaseNativeLibs NO-SOURCE
+> Task :capacitor-android:stripReleaseDebugSymbols NO-SOURCE
+> Task :capacitor-android:copyReleaseJniLibsProjectAndLocalJars
+> Task :capacitor-android:extractDeepLinksForAarRelease
+> Task :capacitor-android:extractReleaseAnnotations
+> Task :capacitor-android:mergeReleaseGeneratedProguardFiles
+> Task :capacitor-android:mergeReleaseConsumerProguardFiles
+> Task :capacitor-android:mergeReleaseShaders
+> Task :capacitor-android:compileReleaseShaders NO-SOURCE
+> Task :capacitor-android:generateReleaseAssets UP-TO-DATE
+> Task :capacitor-android:packageReleaseAssets
+> Task :capacitor-android:prepareReleaseArtProfile
+> Task :capacitor-android:mergeReleaseJavaResource
+> Task :capacitor-cordova-android-plugins:mergeReleaseJniLibFolders
+> Task :capacitor-android:syncReleaseLibJars
+> Task :capacitor-android:bundleReleaseLocalLintAar
+> Task :capacitor-cordova-android-plugins:mergeReleaseNativeLibs NO-SOURCE
+> Task :capacitor-cordova-android-plugins:stripReleaseDebugSymbols NO-SOURCE
+> Task :capacitor-cordova-android-plugins:copyReleaseJniLibsProjectAndLocalJars
+> Task :capacitor-cordova-android-plugins:extractDeepLinksForAarRelease
+> Task :capacitor-cordova-android-plugins:extractReleaseAnnotations
+> Task :capacitor-cordova-android-plugins:mergeReleaseGeneratedProguardFiles
+> Task :capacitor-cordova-android-plugins:mergeReleaseConsumerProguardFiles
+> Task :capacitor-cordova-android-plugins:mergeReleaseShaders
+> Task :capacitor-cordova-android-plugins:compileReleaseShaders NO-SOURCE
+> Task :capacitor-cordova-android-plugins:generateReleaseAssets UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:packageReleaseAssets
+> Task :capacitor-cordova-android-plugins:prepareReleaseArtProfile
+> Task :capacitor-cordova-android-plugins:mergeReleaseJavaResource
+> Task :capacitor-cordova-android-plugins:syncReleaseLibJars
+> Task :capacitor-cordova-android-plugins:bundleReleaseLocalLintAar
+> Task :capacitor-android:writeReleaseLintModelMetadata
+> Task :capacitor-cordova-android-plugins:writeReleaseLintModelMetadata
+> Task :capacitor-local-notifications:writeReleaseLintModelMetadata
+> Task :capacitor-status-bar:writeReleaseLintModelMetadata
+> Task :capacitor-android:generateReleaseLintVitalModel
+> Task :capacitor-cordova-android-plugins:generateReleaseLintVitalModel
+> Task :capacitor-local-notifications:generateReleaseLintVitalModel
+> Task :capacitor-status-bar:generateReleaseLintVitalModel
+> Task :app:mergeReleaseJniLibFolders
+> Task :capacitor-android:copyReleaseJniLibsProjectOnly
+> Task :capacitor-cordova-android-plugins:copyReleaseJniLibsProjectOnly
+> Task :capacitor-local-notifications:copyReleaseJniLibsProjectOnly
+> Task :capacitor-status-bar:copyReleaseJniLibsProjectOnly
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:dexBuilderRelease
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :capacitor-android:lintVitalAnalyzeRelease
+> Task :capacitor-cordova-android-plugins:lintVitalAnalyzeRelease
+> Task :app:mergeExtDexRelease
+> Task :capacitor-status-bar:lintVitalAnalyzeRelease
+> Task :app:mergeReleaseArtProfile
+> Task :capacitor-local-notifications:lintVitalAnalyzeRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseJavaResource
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:optimizeReleaseResources
+> Task :app:writeReleaseSigningConfigVersions
+> Task :capacitor-android:bundleReleaseAar
+> Task :capacitor-android:mapReleaseSourceSetPaths
+> Task :app:lintVitalAnalyzeRelease
+> Task :capacitor-android:mergeReleaseResources
+> Task :capacitor-cordova-android-plugins:bundleReleaseAar
+> Task :capacitor-cordova-android-plugins:mapReleaseSourceSetPaths
+> Task :app:lintVitalReportRelease
+> Task :capacitor-cordova-android-plugins:mergeReleaseResources
+> Task :app:lintVitalRelease
+> Task :capacitor-local-notifications:bundleReleaseAar
+> Task :capacitor-local-notifications:mapReleaseSourceSetPaths
+> Task :capacitor-android:verifyReleaseResources
+> Task :capacitor-local-notifications:mergeReleaseResources
+> Task :capacitor-android:assembleRelease
+> Task :capacitor-status-bar:bundleReleaseAar
+> Task :capacitor-status-bar:mapReleaseSourceSetPaths
+> Task :capacitor-cordova-android-plugins:verifyReleaseResources
+> Task :app:mergeDexRelease
+> Task :capacitor-status-bar:mergeReleaseResources
+> Task :capacitor-cordova-android-plugins:assembleRelease
+> Task :capacitor-local-notifications:verifyReleaseResources
+> Task :capacitor-local-notifications:assembleRelease
+> Task :app:compileReleaseArtProfile
+> Task :capacitor-status-bar:verifyReleaseResources
+> Task :capacitor-status-bar:assembleRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+[Incubating] Problems report is available at: file:///home/runner/work/Khairzaman--admin-/Khairzaman--admin-/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 50s
+189 actionable tasks: 189 executed
+V3.0 Signer: certificate DN: CN=KHZ ADMIN, O=Khair Zaman, C=EG
+V3.0 Signer: certificate SHA-256 digest: 3b53de6ad7142e2061f52ef69c914a35cc39b6640905c9d04f1d79960a3aece0
+V3.0 Signer: certificate SHA-1 digest: 9fb4e2f4ce8340c74a913f3814a0932461d67668
+V3.0 Signer: certificate MD5 digest: 72d75e3d44078215820479509885cd46
+WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/version-control-info.textproto not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.activity_activity.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.annotation_annotation-experimental.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.appcompat_appcompat-resources.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.appcompat_appcompat.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.arch.core_core-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.coordinatorlayout_coordinatorlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.core_core-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.core_core-splashscreen.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.core_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.cursoradapter_cursoradapter.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.customview_customview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.drawerlayout_drawerlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.emoji2_emoji2-views-helper.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.emoji2_emoji2.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.fragment_fragment.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.interpolator_interpolator.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-livedata-core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-livedata.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-process.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.loader_loader.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.profileinstaller_profileinstaller.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.savedstate_savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.startup_startup-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.tracing_tracing.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.vectordrawable_vectordrawable-animated.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.vectordrawable_vectordrawable.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.versionedparcelable_versionedparcelable.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.viewpager_viewpager.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.webkit_webkit.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/kotlinx_coroutines_android.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/kotlinx_coroutines_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+total 7048
+drwxr-xr-x  2 runner runner    4096 Dec  2 23:02 .
+drwxr-xr-x 11 runner runner    4096 Dec  2 23:02 ..
+-rw-r--r--  1 runner runner 7140017 Dec  2 23:02 KHZ_ADMIN.apk
+-rw-r--r--  1 runner runner   62898 Dec  2 23:02 KHZ_ADMIN.apk.idsig

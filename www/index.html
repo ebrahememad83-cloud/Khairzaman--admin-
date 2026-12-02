@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a1030">
+<meta name="theme-color" content="#0a2431">
 <title>إدارة خير زمان</title>
 <style>
   :root {
-    --ink: #e8ecfa; --dim: #9aa5c8; --glass: rgba(255,255,255,.07); --glass-2: rgba(255,255,255,.12); --edge: rgba(255,255,255,.16);
-    --field: rgba(5,8,28,.5); --accent: #6b8cff; --accent-ink: #060b24;
-    --ok: #4ade9a; --bad: #ff7b72; --warn: #f2c35b; --off: #7a84a8; --nav-h: 66px;
+    --ink: #eaf3f8; --dim: #9db4c2; --glass: rgba(255,255,255,.07); --glass-2: rgba(255,255,255,.12); --edge: rgba(255,255,255,.16);
+    --field: rgba(5,20,28,.45); --accent: #5cc8e8; --accent-ink: #04202b;
+    --ok: #4ade9a; --bad: #ff7b72; --warn: #f2c35b; --off: #7d909c; --nav-h: 66px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overscroll-behavior: none; }
-  body { background: #070b20; color: var(--ink); font: 16px/1.55 "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { background: #071b25; color: var(--ink); font: 16px/1.55 "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
   /* خلفية متدرجة ثابتة بألوان متناسقة (تيل وأزرق) */
   body::before { content: ""; position: fixed; inset: 0; z-index: -1;
-    background: radial-gradient(60% 40% at 85% 0%, rgba(107,140,255,.32), transparent 70%),
-                radial-gradient(55% 45% at 0% 35%, rgba(70,60,200,.34), transparent 70%),
-                radial-gradient(60% 40% at 80% 100%, rgba(150,110,255,.16), transparent 70%),
-                linear-gradient(180deg, #0a1030, #060a1e); }
+    background: radial-gradient(60% 40% at 85% 0%, rgba(92,200,232,.32), transparent 70%),
+                radial-gradient(55% 45% at 0% 35%, rgba(34,120,150,.38), transparent 70%),
+                radial-gradient(60% 40% at 80% 100%, rgba(74,222,154,.16), transparent 70%),
+                linear-gradient(180deg, #0a2431, #071720); }
   h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
   h2 { font-size: 1.05rem; }
   h3 { font-size: .82rem; color: var(--dim); font-weight: 600; letter-spacing: .02em; }
@@ -28,7 +28,7 @@
   #app { min-height: 100dvh; display: flex; flex-direction: column; }
   .glass { background: var(--glass); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
            box-shadow: 0 8px 28px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08); }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(18,24,60,.94); } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(17,44,58,.92); } }
 
   header.top { position: sticky; top: 0; z-index: 10; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 10px;
                border-width: 0 0 1px; border-radius: 0 0 20px 20px; }
@@ -50,26 +50,26 @@
 
   input, select { font: inherit; font-size: 16px; padding: 12px 14px; min-height: 48px; border: 1px solid var(--edge); border-radius: 14px; background: var(--field); color: var(--ink);
                   flex: 1 1 160px; min-width: 0; direction: ltr; text-align: left; }
-  input::placeholder { color: #7c88b0; }
+  input::placeholder { color: #7f98a7; }
   input.ar { direction: rtl; text-align: right; }
   select { direction: rtl; text-align: right; }
-  select option { background: #141b46; color: var(--ink); }
+  select option { background: #0f2f3e; color: var(--ink); }
   button { font: inherit; color: var(--ink); min-height: 48px; padding: 10px 16px; border-radius: 14px; border: 1px solid var(--edge); background: var(--glass-2); cursor: pointer;
            touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .12s ease-out, background-color .15s ease-out; }
   button:active { transform: scale(.97); }
-  button.main { background: linear-gradient(180deg, #93a9ff, var(--accent)); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
+  button.main { background: linear-gradient(180deg, #7bd8f0, var(--accent)); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
   button.danger { color: var(--bad); border-color: rgba(255,123,114,.5); background: rgba(255,123,114,.12); }
-  button.soft { background: rgba(107,140,255,.16); border-color: rgba(107,140,255,.35); color: #cfd8ff; font-weight: 600; }
+  button.soft { background: rgba(92,200,232,.16); border-color: rgba(92,200,232,.35); color: #bfeaf6; font-weight: 600; }
   button.wide { flex: 1 1 100%; }
   button:disabled { opacity: .5; }
   button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  @media (hover: hover) and (pointer: fine) { button:hover { background: rgba(255,255,255,.2); } button.main:hover { filter: brightness(1.08); background: linear-gradient(180deg, #93a9ff, var(--accent)); } }
+  @media (hover: hover) and (pointer: fine) { button:hover { background: rgba(255,255,255,.2); } button.main:hover { filter: brightness(1.08); background: linear-gradient(180deg, #7bd8f0, var(--accent)); } }
 
   .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; font-size: .8rem; font-weight: 600; white-space: nowrap; background: rgba(255,255,255,.08); color: var(--dim); }
   .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  .pill.on { color: var(--ok); background: rgba(150,110,255,.14); }
+  .pill.on { color: var(--ok); background: rgba(74,222,154,.14); }
   .pill.on.live::before { animation: pulse 1.6s ease-out infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(150,110,255,.7); } 100% { box-shadow: 0 0 0 8px rgba(74,222,154,0); } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,154,.7); } 100% { box-shadow: 0 0 0 8px rgba(74,222,154,0); } }
   .pill.off { color: var(--bad); background: rgba(255,123,114,.14); }
   .pill.idle { color: var(--warn); background: rgba(242,195,91,.14); }
   .pill.warn { color: var(--warn); background: rgba(242,195,91,.14); white-space: normal; }
@@ -89,18 +89,18 @@
 
 
   /* وضع لايت + عمق للزجاج (كور ملوّنة وراء الكروت عشان التغبيش يبان) */
-  :root[data-theme="light"] { --ink: #141a3a; --dim: #55608a; --glass: rgba(255,255,255,.62); --glass-2: rgba(255,255,255,.85); --edge: rgba(30,40,110,.18);
-    --field: rgba(255,255,255,.9); --accent: #2f4fd8; --accent-ink: #ffffff; --ok: #12935c; --bad: #d23b32; --warn: #b9831a; --off: #78829f; }
-  :root[data-theme="light"] body { background: #eceffb; }
-  :root[data-theme="light"] body::before { background: radial-gradient(60% 40% at 85% 0%, rgba(47,79,216,.22), transparent 70%), radial-gradient(55% 45% at 0% 35%, rgba(120,140,255,.28), transparent 70%), linear-gradient(180deg, #f1f3fd, #dde3f8); }
-  :root[data-theme="light"] select option { background: #ffffff; color: #141a3a; }
-  :root[data-theme="light"] input::placeholder { color: #7480a8; }
-  :root[data-theme="light"] .glass { box-shadow: 0 8px 24px rgba(30,40,110,.12), inset 0 1px 0 rgba(255,255,255,.7); }
+  :root[data-theme="light"] { --ink: #0f2a36; --dim: #4d6b7b; --glass: rgba(255,255,255,.62); --glass-2: rgba(255,255,255,.85); --edge: rgba(15,60,80,.18);
+    --field: rgba(255,255,255,.9); --accent: #137ea3; --accent-ink: #ffffff; --ok: #12935c; --bad: #d23b32; --warn: #b9831a; --off: #6b7f8b; }
+  :root[data-theme="light"] body { background: #e6f2f7; }
+  :root[data-theme="light"] body::before { background: radial-gradient(60% 40% at 85% 0%, rgba(19,126,163,.30), transparent 70%), radial-gradient(55% 45% at 0% 35%, rgba(74,180,210,.35), transparent 70%), linear-gradient(180deg, #eaf5fa, #d9ecf4); }
+  :root[data-theme="light"] select option { background: #ffffff; color: #0f2a36; }
+  :root[data-theme="light"] input::placeholder { color: #6b8795; }
+  :root[data-theme="light"] .glass { box-shadow: 0 8px 24px rgba(15,60,80,.12), inset 0 1px 0 rgba(255,255,255,.7); }
   .glass { background-image: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.02)); }
   body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(180px 180px at 12% 30%, rgba(107,140,255,.35), transparent 70%), radial-gradient(220px 220px at 92% 58%, rgba(150,110,255,.22), transparent 70%), radial-gradient(200px 200px at 25% 88%, rgba(120,140,255,.22), transparent 70%); }
+    background: radial-gradient(180px 180px at 12% 30%, rgba(92,200,232,.35), transparent 70%), radial-gradient(220px 220px at 92% 58%, rgba(74,222,154,.22), transparent 70%), radial-gradient(200px 200px at 25% 88%, rgba(120,140,255,.22), transparent 70%); }
   :root[data-theme="light"] body::after { opacity: .55; }
-  #screenView { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: rgba(5,8,24,.96); padding-top: env(safe-area-inset-top); }
+  #screenView { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: rgba(4,14,20,.96); padding-top: env(safe-area-inset-top); }
   #screenView .sbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
   #screenView .sbar strong { flex: 1; }
   #screenView .sst { font-size: .85rem; color: var(--dim); }
@@ -111,14 +111,16 @@
   #screenView .srow button, #screenView .srow select { flex: 0 0 auto; }
   #screenView img { cursor: crosshair; touch-action: manipulation; }
   #screenView img { max-width: 100%; max-height: 100%; border-radius: 10px; border: 1px solid var(--edge); background: #000; }
+  .ago.warn { color: var(--warn); }
+  .ev.k-problem .dot { background: var(--bad); }
   .lookbar { display: flex; gap: 8px; flex-wrap: wrap; }
   .lookbar button { flex: 1 1 140px; }
   .branch { border-radius: 20px; overflow: hidden; }
   .branch.dragging { transform: scale(1.02); box-shadow: 0 14px 36px rgba(0,0,0,.45); border-color: var(--accent); z-index: 5; position: relative; }
   .branch .bhead { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
   .bhead { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-radius: 0; background: transparent; text-align: right; min-height: 72px; }
-  .bnum { position: relative; flex: none; width: 46px; height: 46px; border-radius: 14px; background: rgba(107,140,255,.16); color: #cfd8ff; display: grid; place-items: center; font-weight: 700; font-size: 1.15rem; }
-  .bnum::after { content: ""; position: absolute; top: -3px; inset-inline-start: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--off); border: 2px solid #0c1232; }
+  .bnum { position: relative; flex: none; width: 46px; height: 46px; border-radius: 14px; background: rgba(92,200,232,.16); color: #bfeaf6; display: grid; place-items: center; font-weight: 700; font-size: 1.15rem; }
+  .bnum::after { content: ""; position: absolute; top: -3px; inset-inline-start: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--off); border: 2px solid #0b2634; }
   .branch[data-state="online"] .bnum::after { background: var(--ok); }
   .branch[data-state="recent"] .bnum::after { background: var(--warn); }
   .btext { flex: 1; min-width: 0; display: grid; gap: 3px; }
@@ -146,12 +148,12 @@
   nav.tabs { position: fixed; inset-inline: 10px; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 10; max-width: 620px; margin-inline: auto; border-radius: 22px; display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px; }
   nav.tabs button { min-height: calc(var(--nav-h) - 8px); border: 0; border-radius: 18px; background: transparent; display: grid; gap: 2px; place-items: center; align-content: center; font-size: .72rem; color: var(--dim); padding: 6px 2px; position: relative; }
   nav.tabs svg { width: 23px; height: 23px; }
-  nav.tabs button[aria-selected="true"] { color: var(--accent); font-weight: 700; background: rgba(107,140,255,.14); }
+  nav.tabs button[aria-selected="true"] { color: var(--accent); font-weight: 700; background: rgba(92,200,232,.14); }
   .badge { position: absolute; top: 4px; inset-inline-end: 18%; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--bad); color: #fff; font-size: .7rem; font-weight: 700; display: grid; place-items: center; }
 
   #msg { position: fixed; inset-inline: 14px; bottom: calc(var(--nav-h) + max(10px, env(safe-area-inset-bottom)) + 14px); z-index: 20; max-width: 612px; margin-inline: auto;
          padding: 12px 16px; border-radius: 16px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .18s ease-out, transform .18s ease-out;
-         background: rgba(14,20,52,.92); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+         background: rgba(10,36,49,.92); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 8px 30px rgba(0,0,0,.4); }
   #msg.show { opacity: 1; transform: none; }
   #msg.err { border-color: var(--bad); color: #ffd3cf; }
   #msg.good { border-color: var(--ok); color: #c9f6de; }
@@ -159,8 +161,8 @@
   body.logged-out #msg { bottom: 24px; }
 
   #loginBox { min-height: 100dvh; display: grid; align-content: center; gap: 20px; padding: 24px; max-width: 440px; margin: 0 auto; padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: max(24px, env(safe-area-inset-bottom)); }
-  .logo { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(145deg, #93a9ff, #3a4fd0); }
-  .logo svg { width: 40px; height: 40px; stroke: #060b24; stroke-width: 2.2; }
+  .logo { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(145deg, #7bd8f0, #2a86a6); }
+  .logo svg { width: 40px; height: 40px; stroke: #04202b; stroke-width: 2.2; }
   #loginBox h1 { font-size: 1.6rem; }
   #loginBox form { display: grid; gap: 10px; padding: 16px; border-radius: 22px; }
   #loginBox input { flex: none; width: 100%; }
@@ -171,7 +173,7 @@
 <body class="logged-out">
 
 <section id="loginBox">
-  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#93a9ff"/><circle cx="15" cy="12" r="2" fill="#93a9ff"/><circle cx="11" cy="17" r="2" fill="#93a9ff"/></svg></div>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#7bd8f0"/><circle cx="15" cy="12" r="2" fill="#7bd8f0"/><circle cx="11" cy="17" r="2" fill="#7bd8f0"/></svg></div>
   <div><h1>إدارة خير زمان</h1><div class="dim">ادخل بحساب الأدمن عشان تتحكم في كل الفروع.</div></div>
   <form id="loginForm" class="glass">
     <input id="email" type="email" value="admin@kheirzaman.app" autocomplete="username" aria-label="الإيميل">
@@ -224,7 +226,7 @@
       <section class="card glass">
         <h2>سجل النشاط</h2>
         <div class="dim">مين دخل، وإمتى، وعدّل إيه، ومن أنهي عنوان. بيتحدّث لوحده.</div>
-        <div class="row"><select id="logBranch" aria-label="فرع"><option value="">كل الفروع</option></select><select id="logKind" aria-label="نوع"><option value="">كل الأنواع</option><option value="login">الدخول</option><option value="edit">تعديل الأسعار</option><option value="media">الميديا</option><option value="admin">أوامر الأدمن</option></select></div>
+        <div class="row"><select id="logBranch" aria-label="فرع"><option value="">كل الفروع</option></select><select id="logKind" aria-label="نوع"><option value="">كل الأنواع</option><option value="login">الدخول</option><option value="edit">تعديل الأسعار</option><option value="media">الميديا</option><option value="problem">مشاكل</option><option value="admin">أوامر الأدمن</option></select></div>
       </section>
       <div id="logList" class="log"></div>
     </div>
@@ -244,10 +246,14 @@
       <div class="sbody"><img id="svImg" alt="" hidden><div class="dim" id="svWait">مستني الصورة من الفرع</div></div>
       <div class="sctl glass">
         <div class="srow"><select id="svMode"><option value="click">نقرة</option><option value="dbl">نقرتين</option><option value="ctx">كليك يمين</option></select>
-          <input id="svText" type="text" placeholder="اكتب النص اللي عايز تبعته للفرع" autocomplete="off"><button id="svSend">إرسال النص</button></div>
+          <input id="svText" type="text" placeholder="اكتب النص اللي عايز تبعته للفرع" autocomplete="off"><button id="svSend">إرسال النص</button><button id="svLiveBtn" class="soft">كتابة مباشرة: متوقفة</button></div>
         <div class="srow"><button data-sk="Enter">Enter</button><button data-sk="Backspace">مسح حرف</button><button data-sk="Escape">Esc</button><button data-sk="Tab">Tab</button><button data-sk="Delete">Delete</button><button data-sk="ArrowUp">فوق</button><button data-sk="ArrowDown">تحت</button><button data-sk="ArrowLeft">شمال</button><button data-sk="ArrowRight">يمين</button><button data-sk="Win">Win</button><button data-sk="F5">F5</button>
           <button data-ss="-300">تمرير لأعلى</button><button data-ss="300">تمرير لأسفل</button></div></div></div>
     <div class="tab" id="tab-more" hidden>
+      <div class="card glass"><h2>أيقونة البرنامج</h2>
+        <p class="dim">الأيقونة بتتغيّر في نافذة البرنامج وشريط المهام على كل الفروع خلال 10 دقايق. الأفضل صورة مربعة PNG.</p>
+        <div class="lookbar"><button class="soft" id="iconPick">اختيار أيقونة جديدة</button><button class="soft" id="iconReset">الرجوع للأيقونة الأصلية</button></div>
+        <input id="iconFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
       <div class="card glass"><h2>المظهر واللغة</h2>
         <div class="lookbar"><button class="soft" id="themeBtn">الوضع: دارك</button><button class="soft" id="langBtn">اللغة: عربي</button></div></div>
       <section class="card glass">
@@ -284,7 +290,7 @@
 
   <nav class="tabs glass" role="tablist" aria-label="التنقل">
     <button role="tab" aria-selected="true" data-tab="branches"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>الفروع</button>
-    <button role="tab" aria-selected="false" data-tab="bulk"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#0a1030"/><circle cx="15" cy="12" r="2" fill="#0a1030"/><circle cx="8" cy="18" r="2" fill="#0a1030"/></svg>الكل</button>
+    <button role="tab" aria-selected="false" data-tab="bulk"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#0a2431"/><circle cx="15" cy="12" r="2" fill="#0a2431"/><circle cx="8" cy="18" r="2" fill="#0a2431"/></svg>الكل</button>
     <button role="tab" aria-selected="false" data-tab="log"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>السجل<span class="badge" id="logBadge" hidden>0</span></button>
     <button role="tab" aria-selected="false" data-tab="prices"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>الأسعار</button>
     <button role="tab" aria-selected="false" data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>المزيد</button>
@@ -456,6 +462,19 @@ function stateOf(u) {
   if (secs <= 900) return { s: 'recent', text: 'آخر ظهور ' + ago(p.last_seen), cls: 'idle' };
   return { s: 'offline', text: 'غير متصل — آخر ظهور ' + ago(p.last_seen), cls: 'off' };
 }
+function healthOf(p) {
+  if (!p || !p.app_version) return null;
+  let h = null; const v = String(p.app_version);
+  if (v.charAt(0) === '{') { try { h = JSON.parse(v); } catch (e) { h = null; } }
+  if (!h) return { text: 'نسخة ' + v.slice(0, 12), warn: false };
+  const parts = ['نسخة ' + (h.v || '؟')]; let warn = false;
+  if (h.on === 0) { parts.push('النت مقطوع'); warn = true; }
+  if (typeof h.bat === 'number') { parts.push('بطارية ' + h.bat + '%' + (h.chg ? ' (بتشحن)' : '')); if (h.bat < 20 && !h.chg) warn = true; }
+  if (h.mem) { parts.push('ذاكرة ' + h.mem + ' MB'); if (h.mem > 1500) warn = true; }
+  if (h.up) parts.push('شغّال من ' + (h.up >= 60 ? Math.floor(h.up / 60) + ' ساعة' : h.up + ' دقيقة'));
+  if (h.err) { parts.push('أخطاء ' + h.err + (h.last ? ' (' + h.last + ')' : '')); warn = true; }
+  return { text: parts.join(' · '), warn };
+}
 function paintPresence() {
   let on = 0;
   document.querySelectorAll('.branch').forEach((card) => {
@@ -465,7 +484,8 @@ function paintPresence() {
     const pill = card.querySelector('.presence');
     pill.className = 'pill presence ' + st.cls; pill.textContent = st.text;
     const lastIn = u.last_sign_in_at ? 'آخر تسجيل دخول ' + ago(u.last_sign_in_at) : 'لسه ما دخلش';
-    card.querySelector('.ago').textContent = lastIn + (presence[u.branch_id] && presence[u.branch_id].app_version ? ' · نسخة ' + presence[u.branch_id].app_version : '');
+    const hp = healthOf(presence[u.branch_id]), agoEl = card.querySelector('.ago');
+    agoEl.textContent = lastIn + (hp ? ' · ' + hp.text : ''); agoEl.classList.toggle('warn', !!(hp && hp.warn));
   });
   $('onCount').textContent = String(on);
 }
@@ -553,6 +573,10 @@ function draw0(users) {
           <input class="lp" type="text" autocomplete="off" placeholder="باسورد الإدارة (6 حروف على الأقل)">
           <button class="soft" data-a="localuser">تطبيق على الفرع</button>
         </div>
+        <div class="group"><h3>اسم الفرع</h3>
+          <input class="bnamein" maxlength="40" autocomplete="off" placeholder="اسم الفرع (مثال: أسيوط 1، المينا 2)">
+          <button class="soft" data-a="rename">حفظ الاسم</button>
+        </div>
         <div class="group"><h3>كلمة سر الفرع</h3>
           <input class="pw" type="text" autocomplete="off" placeholder="كلمة سر جديدة (8 حروف على الأقل)">
           <button class="soft" data-a="pw">تغيير كلمة السر</button>
@@ -560,12 +584,13 @@ function draw0(users) {
         <button class="danger" data-a="del">مسح الحساب</button>
       </div>`;
     card.querySelector('.bnum').textContent = String(branchNum(u.branch_id));
-    card.querySelector('strong').textContent = 'فرع ' + branchNum(u.branch_id);
+    card.querySelector('strong').textContent = bLabel(u.branch_id);
     card.querySelector('.mail').textContent = u.email;
     card.querySelector('.msgin').value = c.message || '';
     card.querySelector('.thsel').value = c.force_theme || '';
     card.querySelector('.lgsel').value = c.force_lang || '';
     card.querySelector('.lu').value = c.local_user || '';
+    card.querySelector('.bnamein').value = c.name || '';
     card.querySelector('.luinfo').textContent = c.local_user ? ('اليوزر الحالي على الفرع: ' + c.local_user) : 'لسه ما اتحددش من هنا.';
     const cm = card.querySelector('.curmsg');
     if (c.message) { cm.hidden = false; cm.textContent = 'الرسالة الحالية: ' + c.message; }
@@ -612,13 +637,14 @@ async function act(a, u, c, card, btn) {
     if (a === 'del' && needSure(btn, 'اضغط تاني للتأكيد: مسح نهائي')) return;
     if (a === 'toggle-app' && c.enabled && needSure(btn, 'اضغط تاني للتأكيد: إيقاف الفرع')) return;
     btn.disabled = true;
-    const bid = u.branch_id, n = 'فرع ' + branchNum(bid);
+    const bid = u.branch_id, n = bLabel(bid);
     let what = '';
     if (a === 'toggle-app') { await saveControl(bid, { enabled: !c.enabled }); what = (c.enabled ? 'أوقف البرنامج على ' : 'شغّل البرنامج على ') + n; }
     else if (a === 'perm-prices') { await saveControl(bid, { allow_prices: c.allow_prices === false }); what = (c.allow_prices === false ? 'فتح' : 'قفل') + ' رفع الأسعار على ' + n; }
     else if (a === 'perm-offers') { await saveControl(bid, { allow_offers: c.allow_offers === false }); what = (c.allow_offers === false ? 'فتح' : 'قفل') + ' رفع العروض على ' + n; }
     else if (a === 'perm-settings') { await saveControl(bid, { allow_settings: c.allow_settings === false }); what = (c.allow_settings === false ? 'فتح' : 'قفل') + ' الإعدادات والميديا على ' + n; }
     else if (a === 'pull') { await saveControl(bid, { force_pull: (c.force_pull || 0) + 1 }); what = 'طلب تحديث الأصناف من أول على ' + n; }
+    else if (a === 'rename') { const v = card.querySelector('.bnamein').value.trim(); await saveControl(bid, { name: v || null }); c.name = v || null; if (controls[bid]) controls[bid].name = v || null; card.querySelector('strong').textContent = bLabel(bid); what = 'غيّر اسم ' + n + ' إلى ' + (v || 'الاسم الافتراضي'); }
     else if (a === 'media') { await saveControl(bid, { force_media: (c.force_media || 0) + 1 }); what = 'طلب تحديث الميديا على ' + n; }
     else if (a === 'look') { await saveControl(bid, { force_theme: card.querySelector('.thsel').value, force_lang: card.querySelector('.lgsel').value }); what = 'غيّر الشكل واللغة على ' + n; }
     else if (a === 'localuser') {
@@ -767,15 +793,16 @@ async function searchPrices() {
 
 // ---------- السجل والإشعارات ----------
 let actRows = [], histRows = [];
-const bname = (id) => id === 'admin' ? 'الأدمن' : (/^branch\d+$/.test(id) ? 'فرع ' + branchNum(id) : String(id || '؟'));
+const bLabel = (id) => (controls[id] && controls[id].name) || ('فرع ' + branchNum(id));
+const bname = (id) => id === 'admin' ? 'الأدمن' : (/^branch\d+$/.test(id) ? bLabel(id) : String(id || '؟'));
 function fillLogBranches() {
   const s = $('logBranch'), cur = s.value; s.innerHTML = '<option value="">كل الفروع</option>';
-  branches.forEach((u) => { const o = document.createElement('option'); o.value = u.branch_id; o.textContent = 'فرع ' + branchNum(u.branch_id); s.appendChild(o); });
+  branches.forEach((u) => { const o = document.createElement('option'); o.value = u.branch_id; o.textContent = bLabel(u.branch_id); s.appendChild(o); });
   s.value = cur;
 }
 function buildEvents() {
   const ev = [];
-  actRows.forEach((r) => ev.push({ t: new Date(r.at).getTime(), branch: r.branch_id, kind: r.kind === 'login' || r.kind === 'media' || r.kind === 'admin' ? r.kind : 'other', text: r.detail || r.kind, ip: r.ip }));
+  actRows.forEach((r) => ev.push({ t: new Date(r.at).getTime(), branch: r.branch_id, kind: r.kind === 'login' || r.kind === 'media' || r.kind === 'admin' ? r.kind : (/^(offline|error|health)$/.test(r.kind) ? 'problem' : 'other'), text: r.detail || r.kind, ip: r.ip }));
   // تعديلات الأسعار بتتجمع: نفس الفرع في نفس الدقيقة = سطر واحد
   const g = new Map();
   histRows.forEach((h) => {
@@ -943,10 +970,24 @@ $('langBtn').addEventListener('click', () => { try { localStorage.setItem('khz_l
 let svBid = null, svPoll = null, svRenew = null, svBusy = false, svSeq = 0, svQueue = Promise.resolve(), svEtag = '', svEtagAt = 0;
 const svPatch = (body) => api('/rest/v1/branch_control?branch_id=eq.' + encodeURIComponent(svBid), { method: 'PATCH', body: JSON.stringify(body), headers: { Prefer: 'return=minimal' } });
 const svRequest = (on) => svPatch({ screen_until: on ? new Date(Date.now() + 3 * 60 * 1000).toISOString() : null });
+// الفرع بيقرا الأمر كل ~0.8 ثانية، فبنجمّع الأوامر ونبعتها كل 1.3 ثانية كحد أدنى عشان ولا أمر يضيع
+const SV_GAP = 1300; let svBuf = [], svLastFlush = 0, svFlushT = null;
 function svSend(cmds) {
   if (!svBid) return;
+  cmds.forEach((c) => { const l = svBuf[svBuf.length - 1]; if (c.t === 'text' && l && l.t === 'text') l.v += c.v; else svBuf.push(c); });
+  svSchedule();
+}
+function svSchedule() { if (svFlushT || !svBuf.length) return; svFlushT = setTimeout(svFlush, Math.max(0, SV_GAP - (Date.now() - svLastFlush))); }
+function svFlush() {
+  svFlushT = null; if (!svBid || !svBuf.length) return;
+  const cmds = svBuf; svBuf = []; svLastFlush = Date.now();
   const payload = { remote_cmd: { seq: Date.now() * 1000 + (svSeq++ % 1000), t: Date.now(), cmds } };
   svQueue = svQueue.then(() => svPatch(payload)).catch((e) => fail(e));
+  svSchedule();
+}
+function svMark(x, y) {
+  const d = document.createElement('div'); d.style.cssText = 'position:fixed;z-index:60;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #4ade9a;pointer-events:none;transition:all .6s;left:' + x + 'px;top:' + y + 'px';
+  document.body.appendChild(d); requestAnimationFrame(() => { d.style.transform = 'scale(1.8)'; d.style.opacity = '0'; }); setTimeout(() => d.remove(), 700);
 }
 async function svTick() {
   if (!svBid || svBusy) return; svBusy = true;
@@ -969,15 +1010,16 @@ async function svTick() {
 }
 async function svOpen(bid) {
   try {
-    svBid = bid; svEtag = ''; svEtagAt = Date.now(); $('svTitle').textContent = 'فرع ' + branchNum(bid); $('svImg').hidden = true; $('svWait').hidden = false; $('svWait').textContent = 'مستني الصورة من الفرع'; $('svStatus').textContent = '';
+    svBid = bid; svEtag = ''; svEtagAt = Date.now(); $('svTitle').textContent = bLabel(bid); $('svImg').hidden = true; $('svWait').hidden = false; $('svWait').textContent = 'مستني الصورة من الفرع'; $('svStatus').textContent = '';
     $('screenView').hidden = false;
     await svRequest(true);
-    logAdmin('فتح التحكم في شاشة فرع ' + branchNum(bid));
-    svPoll = setInterval(svTick, 1500); svRenew = setInterval(() => { svRequest(true).catch(() => {}); }, 60 * 1000); svTick();
+    logAdmin('فتح التحكم في شاشة ' + bLabel(bid));
+    svPoll = setInterval(svTick, 700); svRenew = setInterval(() => { svRequest(true).catch(() => {}); }, 60 * 1000); svTick();
   } catch (e) { $('screenView').hidden = true; svBid = null; fail(e); }
 }
 async function svClose() {
   clearInterval(svPoll); clearInterval(svRenew); svPoll = svRenew = null;
+  clearTimeout(svFlushT); svFlushT = null; svBuf = [];
   const b = svBid; $('screenView').hidden = true;
   try { if (b) await svRequest(false); } catch (e) { /* السيرفر هيوقفها لوحده بعد دقايق */ }
   svBid = null;
@@ -990,11 +1032,24 @@ $('svImg').addEventListener('pointerup', (e) => {
   const r = e.currentTarget.getBoundingClientRect(); if (!r.width || !r.height) return;
   const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, d = svDown; svDown = null;
   if (Math.hypot(x - d.x, y - d.y) > 0.02) svSend([{ t: 'drag', x: d.x, y: d.y, x2: x, y2: y }]);   // سحب (نقل نافذة، تحديد...)
-  else svSend([{ t: $('svMode').value, x, y }]);
+  else { svSend([{ t: $('svMode').value, x, y }]); svMark(e.clientX, e.clientY); }
 });
 $('svImg').addEventListener('dragstart', (e) => e.preventDefault());
 $('svSend').addEventListener('click', () => { const v = $('svText').value; if (!v) return; svSend([{ t: 'text', v }]); $('svText').value = ''; });
-$('svText').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('svSend').click(); } });
+let svLive = false, svPrev = '';
+$('svLiveBtn').addEventListener('click', () => { svLive = !svLive; svPrev = ''; $('svText').value = ''; $('svLiveBtn').textContent = svLive ? 'كتابة مباشرة: شغّالة' : 'كتابة مباشرة: متوقفة'; if (svLive) $('svText').focus(); });
+$('svText').addEventListener('input', () => {
+  if (!svLive) return;
+  const v = $('svText').value, bs = (n) => Array.from({ length: n }, () => ({ t: 'key', k: 'Backspace' }));
+  if (v.indexOf(svPrev) === 0) svSend([{ t: 'text', v: v.slice(svPrev.length) }]);
+  else if (svPrev.indexOf(v) === 0) svSend(bs(svPrev.length - v.length));
+  else svSend(bs(svPrev.length).concat([{ t: 'text', v }]));
+  svPrev = v;
+});
+$('svText').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return; e.preventDefault();
+  if (svLive) { svSend([{ t: 'key', k: 'Enter' }]); $('svText').value = ''; svPrev = ''; } else $('svSend').click();
+});
 $('screenView').addEventListener('click', (e) => {
   const k = e.target.closest && e.target.closest('[data-sk]'); if (k) svSend([{ t: 'key', k: k.dataset.sk }]);
   const sc = e.target.closest && e.target.closest('[data-ss]'); if (sc) svSend([{ t: 'scroll', x: 0.5, y: 0.5, dy: Number(sc.dataset.ss) }]);
@@ -1002,6 +1057,42 @@ $('screenView').addEventListener('click', (e) => {
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-screen]'); if (!b) return; const card = b.closest('.branch'); if (card) svOpen(card.dataset.bid); });
 Object.assign(EN_DICT, { 'عرض الشاشة والتحكم': 'Remote view and control', 'إغلاق': 'Close', 'مباشر': 'Live', 'مستني الفرع': 'Waiting for branch', 'مستني الصورة من الفرع': 'Waiting for the branch screen',
   'مستني الصورة من الفرع. الفرع لازم يكون متصل وعليه النسخة الجديدة من البرنامج.': 'Waiting for the branch screen. The branch must be online with the new program version.', 'شاهد شاشة فرع': 'Viewed the screen of branch', 'فتح التحكم في شاشة فرع': 'Opened remote control of branch', 'نقرة': 'Click', 'فوق': 'Up', 'تحت': 'Down', 'شمال': 'Left', 'يمين': 'Right', 'نقرتين': 'Double click', 'كليك يمين': 'Right click', 'إرسال النص': 'Send text', 'مسح حرف': 'Backspace', 'تمرير لأعلى': 'Scroll up', 'تمرير لأسفل': 'Scroll down', 'الصورة قديمة': 'Frame is old', 'مستني الصورة من الفرع. الفرع لازم يكون متصل وعليه آخر نسخة من البرنامج.': 'Waiting for the branch screen. The branch must be online with the latest program.' });
+EN_KEYS.length = 0; Object.keys(EN_DICT).sort((a, b) => b.length - a.length).forEach((k) => EN_KEYS.push(k));
+
+// ---------- أيقونة البرنامج على كل الفروع (بتتخزن في bucket التحديثات والبرنامج بيسحبها) ----------
+const ICON_URL = () => URL_BASE + '/storage/v1/object/app-updates/icon.png';
+async function iconUpload(file) {
+  const img = new Image(), src = URL.createObjectURL(file);
+  await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('E_BAD_IMAGE')); img.src = src; });
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  const cx = cv.getContext('2d'), k = Math.min(256 / img.width, 256 / img.height);
+  cx.clearRect(0, 0, 256, 256); cx.drawImage(img, (256 - img.width * k) / 2, (256 - img.height * k) / 2, img.width * k, img.height * k);
+  URL.revokeObjectURL(src);
+  const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+  const r = await fetch(ICON_URL(), { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + token, 'Content-Type': 'image/png', 'x-upsert': 'true', 'Cache-Control': 'no-cache' }, body: blob });
+  if (!r.ok) throw new Error('HTTP_' + r.status);
+}
+$('iconPick').addEventListener('click', () => $('iconFile').click());
+$('iconFile').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { await iconUpload(f); say('تم رفع الأيقونة. الفروع هتغيّرها خلال 10 دقايق.', 'ok'); logAdmin('غيّر أيقونة البرنامج'); }
+  catch (err) { say(err && err.message === 'E_BAD_IMAGE' ? 'الملف ده مش صورة سليمة.' : 'معرفتش أرفع الأيقونة. جرّب تاني.', 'err'); }
+});
+$('iconReset').addEventListener('click', async () => {
+  try {
+    const r = await fetch(ICON_URL(), { method: 'DELETE', headers: { apikey: ANON, Authorization: 'Bearer ' + token } });
+    if (!r.ok && r.status !== 404) throw new Error('HTTP_' + r.status);
+    say('رجعت الأيقونة الأصلية. الفروع هتتغيّر خلال 10 دقايق.', 'ok'); logAdmin('رجّع الأيقونة الأصلية');
+  } catch (err) { say('معرفتش أرجّع الأيقونة. جرّب تاني.', 'err'); }
+});
+Object.assign(EN_DICT, { 'أيقونة البرنامج': 'Program icon', 'اختيار أيقونة جديدة': 'Choose a new icon', 'الرجوع للأيقونة الأصلية': 'Restore the original icon',
+  'الأيقونة بتتغيّر في نافذة البرنامج وشريط المهام على كل الفروع خلال 10 دقايق. الأفضل صورة مربعة PNG.': 'The icon changes in the program window and taskbar on all branches within 10 minutes. A square PNG works best.',
+  'تم رفع الأيقونة. الفروع هتغيّرها خلال 10 دقايق.': 'Icon uploaded. Branches will update within 10 minutes.', 'رجعت الأيقونة الأصلية. الفروع هتتغيّر خلال 10 دقايق.': 'Original icon restored. Branches will update within 10 minutes.',
+  'الملف ده مش صورة سليمة.': 'This file is not a valid image.', 'معرفتش أرفع الأيقونة. جرّب تاني.': 'Could not upload the icon. Try again.', 'معرفتش أرجّع الأيقونة. جرّب تاني.': 'Could not restore the icon. Try again.',
+  'غيّر أيقونة البرنامج': 'Changed the program icon', 'رجّع الأيقونة الأصلية': 'Restored the original icon' });
+EN_KEYS.length = 0; Object.keys(EN_DICT).sort((a, b) => b.length - a.length).forEach((k) => EN_KEYS.push(k));
+Object.assign(EN_DICT, { 'اسم الفرع': 'Branch name', 'حفظ الاسم': 'Save name', 'اسم الفرع (مثال: أسيوط 1، المينا 2)': 'Branch name (e.g. Assiut 1, Minya 2)', 'مشاكل': 'Problems',
+  'كتابة مباشرة: متوقفة': 'Live typing: off', 'كتابة مباشرة: شغّالة': 'Live typing: on', 'النت مقطوع': 'No internet', 'رجع اتصل بعد': 'Reconnected after', 'دقيقة': 'min', 'فصل. آخر ظهور': 'Went offline. Last seen' });
 EN_KEYS.length = 0; Object.keys(EN_DICT).sort((a, b) => b.length - a.length).forEach((k) => EN_KEYS.push(k));
 new MutationObserver((muts) => { if (trBusy || uiLang !== 'en') return; muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) trTree(n); else if (n.nodeType === 3 && n.parentNode) trTree(n.parentNode); })); })
   .observe(document.body, { childList: true, subtree: true, characterData: false });
